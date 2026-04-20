@@ -1,11 +1,15 @@
 import { Client } from '@notionhq/client';
 import type {
   SearchParameters,
-  QueryDatabaseParameters,
   CreatePageParameters,
   UpdatePageParameters,
   CreateDatabaseParameters,
   AppendBlockChildrenParameters,
+  CreateFileUploadParameters,
+  SendFileUploadParameters,
+  CompleteFileUploadParameters,
+  GetFileUploadParameters,
+  ListFileUploadsParameters,
 } from '@notionhq/client/build/src/api-endpoints';
 import { withNotionRetry, requireAuth } from './errors.js';
 import { getApiKey } from './config.js';
@@ -64,7 +68,7 @@ export async function listDatabases(apiKey?: string, configPath?: string) {
   const client = getClient(apiKey, configPath);
   return withNotionRetry(() =>
     client.search({
-      filter: { property: 'object', value: 'database' },
+      filter: { property: 'object', value: 'page' },
     })
   );
 }
@@ -73,21 +77,6 @@ export async function getDatabase(databaseId: string, apiKey?: string, configPat
   const client = getClient(apiKey, configPath);
   return withNotionRetry(() =>
     client.databases.retrieve({ database_id: databaseId })
-  );
-}
-
-export async function queryDatabase(
-  databaseId: string,
-  options?: Partial<Omit<QueryDatabaseParameters, 'database_id'>>,
-  apiKey?: string,
-  configPath?: string
-) {
-  const client = getClient(apiKey, configPath);
-  return withNotionRetry(() =>
-    client.databases.query({
-      database_id: databaseId,
-      ...options,
-    })
   );
 }
 
@@ -187,6 +176,52 @@ export async function appendBlockChildren(
 export async function deleteBlock(blockId: string, apiKey?: string, configPath?: string) {
   const client = getClient(apiKey, configPath);
   return withNotionRetry(() => client.blocks.delete({ block_id: blockId }));
+}
+
+// File Upload operations
+export async function createFileUpload(
+  params: CreateFileUploadParameters,
+  apiKey?: string,
+  configPath?: string
+) {
+  const client = getClient(apiKey, configPath);
+  return withNotionRetry(() => client.fileUploads.create(params));
+}
+
+export async function sendFileUpload(
+  params: SendFileUploadParameters,
+  apiKey?: string,
+  configPath?: string
+) {
+  const client = getClient(apiKey, configPath);
+  return withNotionRetry(() => client.fileUploads.send(params));
+}
+
+export async function completeFileUpload(
+  params: CompleteFileUploadParameters,
+  apiKey?: string,
+  configPath?: string
+) {
+  const client = getClient(apiKey, configPath);
+  return withNotionRetry(() => client.fileUploads.complete(params));
+}
+
+export async function getFileUpload(
+  params: GetFileUploadParameters,
+  apiKey?: string,
+  configPath?: string
+) {
+  const client = getClient(apiKey, configPath);
+  return withNotionRetry(() => client.fileUploads.retrieve(params));
+}
+
+export async function listFileUploads(
+  params?: ListFileUploadsParameters,
+  apiKey?: string,
+  configPath?: string
+) {
+  const client = getClient(apiKey, configPath);
+  return withNotionRetry(() => client.fileUploads.list(params || {}));
 }
 
 // Helper to validate API key by making a test request

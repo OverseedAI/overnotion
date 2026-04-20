@@ -40,9 +40,7 @@ onotion search "tasks" --type database
 
 ```bash
 onotion db list                              # List all databases
-onotion db query <database-id>               # Query database
-onotion db query <id> --filter '{"property":"Status","select":{"equals":"Done"}}'
-onotion db schema <database-id>              # Show database schema
+onotion db get <database-id>                 # Get database details
 onotion db create -p <parent-page-id> -t "My Database"
 ```
 
@@ -68,6 +66,42 @@ onotion block append <block-id> -c "Content" --type heading_1
 onotion block append <block-id> --children '[{"object":"block","type":"heading_2","heading_2":{"rich_text":[{"type":"text","text":{"content":"Hi"}}]}}]'
 onotion block delete <block-id>
 ```
+
+### File Uploads
+
+Upload files and images to Notion using the File Upload API:
+
+```bash
+# Upload a file
+onotion file upload image.png
+onotion file upload document.pdf --filename "My Document"
+
+# Upload and attach to a page
+onotion file attach image.png <page-id>
+onotion file attach document.pdf <page-id> --caption "Important document"
+onotion file attach image.jpg <page-id> --as-file  # Force as file block
+
+# Check upload status
+onotion file status <upload-id>
+
+# List recent uploads
+onotion file list
+onotion file list --status uploaded
+onotion file list --status pending --page-size 10
+```
+
+#### Upload Modes
+
+- **Single-part**: For files ≤ 5MB (automatic)
+- **Multi-part**: For files > 5MB (automatic chunking in 5MB pieces)
+- **Manual**: Force mode with `--mode single_part` or `--mode multi_part`
+
+#### Supported Formats
+
+Images are automatically detected and inserted as image blocks:
+- PNG, JPEG, GIF, SVG, BMP, WebP
+
+All other files are inserted as file blocks with download capability.
 
 ## Output Formats
 
