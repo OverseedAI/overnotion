@@ -4,6 +4,7 @@ import { createDatabaseCommand } from './commands/database.js';
 import { createPageCommand } from './commands/page.js';
 import { createSearchCommand } from './commands/search.js';
 import { createBlockCommand } from './commands/block.js';
+import { createFileCommand } from './commands/file.js';
 import { handleError } from './lib/errors.js';
 import type { OutputFormat } from './types/index.js';
 import pkg from '../package.json' assert { type: 'json' };
@@ -34,6 +35,7 @@ program.addCommand(createDatabaseCommand());
 program.addCommand(createPageCommand());
 program.addCommand(createSearchCommand());
 program.addCommand(createBlockCommand());
+program.addCommand(createFileCommand());
 
 // Error handling
 process.on('uncaughtException', (error) => {

@@ -4,7 +4,6 @@ import type {
   BlockObjectResponse,
   UserObjectResponse,
   SearchResponse,
-  QueryDatabaseResponse,
 } from '@notionhq/client/build/src/api-endpoints';
 
 export type OutputFormat = 'table' | 'json' | 'plain' | 'compact';
@@ -35,7 +34,6 @@ export type {
   BlockObjectResponse,
   UserObjectResponse,
   SearchResponse,
-  QueryDatabaseResponse,
 };
 
 // Property value types for easier handling
