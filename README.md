@@ -1,102 +1,44 @@
-# onotion
+# onotion (deprecated)
 
-A modern, full-featured Notion CLI.
+> [!WARNING]
+> This project is deprecated and no longer maintained. No further releases are
+> planned.
 
-## Installation
+Notion now provides the official [`ntn` CLI](https://ntn.dev), which replaces
+the general-purpose functionality that `onotion` was built to provide.
 
-```bash
-npm install -g onotion
-```
+For Overseed's registered Notion databases and agent workflows, use
+[`@overseedai/notion-ops`](https://github.com/OverseedAI/notion-ops) (`nops`).
+It is a small, schema-aware layer over `ntn` tailored to those databases.
 
-## Setup
+## Migration
 
-1. Create a Notion integration at https://www.notion.so/my-integrations
-2. Copy your Internal Integration Token
-3. Run:
-
-```bash
-onotion auth login
-```
-
-## Usage
-
-### Authentication
+Install and authenticate the official CLI:
 
 ```bash
-onotion auth login          # Store API token
-onotion auth logout         # Remove credentials
-onotion auth whoami         # Show current user
+curl -fsSL https://ntn.dev | bash
+ntn login
 ```
 
-### Search
+Common replacements:
+
+| Previous `onotion` use | Replacement |
+| --- | --- |
+| Authentication and general Notion API access | `ntn login` and `ntn api` |
+| Read or update pages as Markdown | `ntn pages get` and `ntn pages update` |
+| Inspect an endpoint or request shape | `ntn api <path> --help`, `--docs`, or `--spec` |
+| Overseed tickets, projects, tasks, and notes | `nops` |
+
+Install `nops` only if you work with Overseed's registered Notion surfaces:
 
 ```bash
-onotion search "meeting notes"
-onotion search "project" --type page
-onotion search "tasks" --type database
+bun add -g @overseedai/notion-ops
+nops init
+nops doctor
 ```
 
-### Databases
-
-```bash
-onotion db list                              # List all databases
-onotion db query <database-id>               # Query database
-onotion db query <id> --filter '{"property":"Status","select":{"equals":"Done"}}'
-onotion db schema <database-id>              # Show database schema
-onotion db create -p <parent-page-id> -t "My Database"
-```
-
-### Pages
-
-```bash
-onotion page get <page-id>                   # Get page details
-onotion page get <page-id> --content         # Include page content
-onotion page create -p <parent-id> -t "New Page"
-onotion page create -p <db-id> --database -t "New Entry"
-onotion page update <page-id> --icon "🚀"
-onotion page append <page-id> -c "New paragraph"
-onotion page append <page-id> --children-file blocks.json
-onotion page delete <page-id>
-```
-
-### Blocks
-
-```bash
-onotion block get <block-id>
-onotion block list <page-id>
-onotion block append <block-id> -c "Content" --type heading_1
-onotion block append <block-id> --children '[{"object":"block","type":"heading_2","heading_2":{"rich_text":[{"type":"text","text":{"content":"Hi"}}]}}]'
-onotion block delete <block-id>
-```
-
-## Output Formats
-
-All commands support four output formats:
-
-```bash
-onotion db list                    # Table (default)
-onotion db list -o json            # JSON
-onotion db list -o plain           # Plain text
-onotion db list -o compact         # JSONL with flattened fields
-```
-
-Fields and streaming:
-
-```bash
-onotion db query <id> -o json --fields id,title,status
-onotion db query <id> -o compact --fields id,title,status
-onotion db query <id> -o compact --stream --limit 1000
-```
-
-Note: `--stream` is supported with `-o json` or `-o compact`.
-
-## Configuration
-
-Config is stored in `~/.config/onotion/config.json`.
-
-## Releases
-
-Publishing is handled by CI on every push to `main`. The pipeline auto-increments the patch version and publishes to npm, so do not manually tag or publish versions.
+Existing `onotion` releases remain available for reproducibility, but should
+not be used for new automation.
 
 ## License
 
